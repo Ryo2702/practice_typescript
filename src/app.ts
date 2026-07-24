@@ -1,24 +1,26 @@
-// *Create an interface Book with title, author, pages. Create a type Ebook using an intersection (&) that combines Book's shape with an added fileSizeMB: number. Define a type Format = "pdf" | "epub" | "mobi" | "txt" and use it in Ebook.
+//* Write a function calculate(a: number, b: number, operation: "add" | "subtract" | "multiply" | "divide"): number that performs the corresponding operation. Add a version using a rest parameter that sums any number of arguments. */
 
-interface Book {
-    title: string;
-    author: string;
-    pages: number;
+function calculate(a:number, b: number, operation: "add" | "subtract" | "multiply" | "divide") {
+    switch (operation) {
+        case "add":
+            return a + b;
+        case "subtract":
+            return a - b; 
+        case "multiply":
+            return a * b;
+        case "divide":
+            if (b === 0) {
+                throw new Error("Cannot divide to 0");
+            }
+            return a / b;
+    }
 }
 
-type Format = "pdf" | "epub" | "mobi" | "txt"
+const result = calculate(10, 5, "add");
+console.log(result);
 
-type Ebook = Book & {
-    fileSizeMB: number;
-    format: Format;
+function sumAll(...nums: number[]) {
+    return nums.reduce((total, n) => total + n, 0);
 }
 
-const myEBook: Ebook = {
-    title: "Dune",
-    author: "Frank Herbert",
-    pages: 412,
-    fileSizeMB: 3.2,
-    format: "txt",
-}
-
-console.log(myEBook);
+console.log(sumAll(1, 4, 6));
