@@ -1,30 +1,24 @@
-//* Given an HTML file with <button id="myBtn"> and <p id="output">, write TypeScript that selects both elements with correct types and updates the paragraph's textContent on click. Handle the null case with an if check instead of a type assertion.
+// *Create an interface Book with title, author, pages. Create a type Ebook using an intersection (&) that combines Book's shape with an added fileSizeMB: number. Define a type Format = "pdf" | "epub" | "mobi" | "txt" and use it in Ebook.
 
-// const output = document.getElementById("output") as HTMLParagraphElement;
-
-// document.getElementById("myBtn")?.addEventListener("click", (e: MouseEvent) => {
-//     if (output != null) {
-//         output.textContent = "Hello"
-//     }
-// })
-
-
-// const output = document.getElementById("output");
-// const myBtn = document.getElementById("myBtn");
-
-// if (output != null && myBtn != null) {
-//     myBtn.addEventListener("click", () => {
-//         output.textContent = "Hello World"
-//     })
-// }
-
-
-
-const output = document.getElementById("output");
-const myBtn = document.getElementById("myBtn");
-if (output == null) {
-    throw new Error("Required element not found");
+interface Book {
+    title: string;
+    author: string;
+    pages: number;
 }
-myBtn?.addEventListener("click", () => {
-    output.textContent = "Hello World"
-})
+
+type Format = "pdf" | "epub" | "mobi" | "txt"
+
+type Ebook = Book & {
+    fileSizeMB: number;
+    format: Format;
+}
+
+const myEBook: Ebook = {
+    title: "Dune",
+    author: "Frank Herbert",
+    pages: 412,
+    fileSizeMB: 3.2,
+    format: "txt",
+}
+
+console.log(myEBook);
